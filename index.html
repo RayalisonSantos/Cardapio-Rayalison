@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor & Arte - Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header com navegação -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><i class="fas fa-utensils"></i> Sabor & Arte</h1>
+                    <p>Restaurante Gourmet</p>
+                </div>
+
+                <!-- Menu hambúrguer para mobile -->
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+
+                <!-- Navegação principal -->
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Início</a></li>
+                    <li><a href="#entradas" class="nav-link">Entradas</a></li>
+                    <li><a href="#pratos-principais" class="nav-link">Pratos Principais</a></li>
+                    <li><a href="#bebidas" class="nav-link">Bebidas</a></li>
+                    <li><a href="#sobremesas" class="nav-link">Sobremesas</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Seção Home -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Bem-vindos ao Sabor & Arte</h1>
+            <p>Uma experiência gastronômica única com os melhores sabores da culinária contemporânea</p>
+            <button class="cta-button" onclick="scrollToSection('entradas')">
+                <i class="fas fa-arrow-down"></i> Explore nosso cardápio
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="images/restaurante.png" alt="Restaurante Sabor & Arte">
+        </div>
+    </section>
+
+    <!-- Filtros de categoria -->
+    <div class="filter-container">
+        <h2>Nosso Cardápio</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">Todos</button>
+            <button class="filter-btn" data-category="entradas">Entradas</button>
+            <button class="filter-btn" data-category="pratos-principais">Pratos Principais</button>
+            <button class="filter-btn" data-category="bebidas">Bebidas</button>
+            <button class="filter-btn" data-category="sobremesas">Sobremesas</button>
+        </div>
+    </div>
+
+    <!-- Seção Entradas -->
+    <section id="entradas" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-leaf"></i> Entradas
+            </h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item" data-category="entradas">
+                    <div class="item-image">
+                        <img src="images/bruschetta.png" alt="Bruschetta Italiana">
+                    </div>
+                    <div class="item-content">
+                        <h3>Bruschetta Italiana</h3>
+                        <p class="item-description">Pão italiano tostado com tomates frescos, manjericão, alho e azeite
+                            extra virgem</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 18,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Bruschetta Italiana', 18.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item" data-category="entradas">
+                    <div class="item-image">
+                        <img src="images/carpaccio.png" alt="Carpaccio de Salmão">
+                    </div>
+                    <div class="item-content">
+                        <h3>Carpaccio de Salmão</h3>
+                        <p class="item-description">Fatias finas de salmão fresco com alcaparras, rúcula e molho de
+                            mostarda</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 32,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Carpaccio de Salmão', 32.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item" data-category="entradas">
+                    <div class="item-image">
+                        <img src="images/salada_ceasar.png" alt="Salada Caesar">
+                    </div>
+                    <div class="item-content">
+                        <h3>Salada Caesar</h3>
+                        <p class="item-description">Alface americana, croutons, parmesão e molho caesar tradicional</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 24,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Salada Caesar', 24.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Pratos Principais -->
+    <section id="pratos-principais" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-utensils"></i> Pratos Principais
+            </h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item" data-category="pratos-principais">
+                    <div class="item-image">
+                        <img src="images/file_wellington.png" alt="Filé Wellington">
+                    </div>
+                    <div class="item-content">
+                        <h3>Filé Wellington</h3>
+                        <p class="item-description">Filé mignon envolvido em massa folhada com cogumelos e patê,
+                            acompanha batatas rústicas</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 85,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Filé Wellington', 85.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item" data-category="pratos-principais">
+                    <div class="item-image">
+                        <img src="images/salmao_grelhado.png" alt="Salmão Grelhado">
+                    </div>
+                    <div class="item-content">
+                        <h3>Salmão Grelhado</h3>
+                        <p class="item-description">Salmão grelhado com crosta de ervas finas, risotto de limão
+                            siciliano e aspargos</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 68,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Salmão Grelhado', 68.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item" data-category="pratos-principais">
+                    <div class="item-image">
+                        <img src="images/risotto.png" alt="Risotto de Cogumelos">
+                    </div>
+                    <div class="item-content">
+                        <h3>Risotto de Cogumelos</h3>
+                        <p class="item-description">Risotto cremoso com mix de cogumelos nobres, queijo parmesão e trufa
+                            negra</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 54,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Risotto de Cogumelos', 54.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-item" data-category="pratos-principais">
+                    <div class="item-image">
+                        <img src="images/pasta_carbonara.png" alt="Pasta Carbonara">
+                    </div>
+                    <div class="item-content">
+                        <h3>Pasta Carbonara</h3>
+                        <p class="item-description">Linguine al dente com bacon crocante, ovos cremosos, parmesão e
+                            pimenta do reino</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 42,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Pasta Carbonara', 42.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Bebidas -->
+    <section id="bebidas" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-wine-glass-alt"></i> Bebidas
+            </h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="images/vinho.png" alt="Vinho Tinto Reserva">
+                    </div>
+                    <div class="item-content">
+                        <h3>Vinho Tinto Reserva</h3>
+                        <p class="item-description">Vinho tinto encorpado da região do Douro, com notas de frutas
+                            vermelhas</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 89,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Vinho Tinto Reserva', 89.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="images/mojito.png" alt="Mojito Clássico">
+                    </div>
+                    <div class="item-content">
+                        <h3>Mojito Clássico</h3>
+                        <p class="item-description">Rum branco, hortelã fresca, limão, açúcar e água com gás</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 28,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Mojito Clássico', 28.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="images/suco.png" alt="Suco Natural">
+                    </div>
+                    <div class="item-content">
+                        <h3>Suco Natural</h3>
+                        <p class="item-description">Sucos frescos de laranja, limão, maracujá ou acerola</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 12,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Suco Natural', 12.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-item" data-category="bebidas">
+                    <div class="item-image">
+                        <img src="images/cafe.png" alt="Café Especial">
+                    </div>
+                    <div class="item-content">
+                        <h3>Café Especial</h3>
+                        <p class="item-description">Café gourmet preparado na hora, origem single estate</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 8,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Café Especial', 8.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobremesas -->
+    <section id="sobremesas" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-birthday-cake"></i> Sobremesas
+            </h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item" data-category="sobremesas">
+                    <div class="item-image">
+                        <img src="images/tiramisu.png" alt="Tiramisu Clássico">
+                    </div>
+                    <div class="item-content">
+                        <h3>Tiramisu Clássico</h3>
+                        <p class="item-description">Sobremesa italiana com camadas de biscoito champagne, café e
+                            mascarpone</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 22,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Tiramisu Clássico', 22.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item" data-category="sobremesas">
+                    <div class="item-image">
+                        <img src="images/cheesecake.png" alt="Cheesecake de Frutas Vermelhas">
+                    </div>
+                    <div class="item-content">
+                        <h3>Cheesecake de Frutas Vermelhas</h3>
+                        <p class="item-description">Cheesecake cremoso com base de biscoito e cobertura de frutas
+                            vermelhas</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 19,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Cheesecake de Frutas Vermelhas', 19.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item" data-category="sobremesas">
+                    <div class="item-image">
+                        <img src="images/petit_gateu.png" alt="Petit Gateau">
+                    </div>
+                    <div class="item-content">
+                        <h3>Petit Gateau</h3>
+                        <p class="item-description">Bolinho de chocolate quente com centro cremoso, acompanha sorvete de
+                            baunilha</p>
+                        <div class="item-footer">
+                            <span class="price">R$ 26,90</span>
+                            <button class="add-to-cart" onclick="addToCart('Petit Gateau', 26.90)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho de compras -->
+    <div class="cart-container" id="cart-container">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Seu Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cart-total">0,00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-check"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Botão do carrinho flutuante -->
+    <button class="cart-float-btn" id="cart-float-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sabor & Arte</h3>
+                    <p>Uma experiência gastronômica única</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Horários</h4>
+                    <p>Segunda a Quinta: 18h - 23h</p>
+                    <p>Sexta e Sábado: 18h - 00h</p>
+                    <p>Domingo: 12h - 22h</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (11) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> contato@saborearte.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua Gourmet, 123 - SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sabor & Arte. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
